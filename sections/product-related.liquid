@@ -1,0 +1,32 @@
+{%- liquid
+  assign shown = 0
+  assign first_collection = product.collections.first
+-%}
+{%- if first_collection -%}
+  {%- capture cards -%}
+    {%- for item in first_collection.products -%}
+      {%- if item.id == product.id -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- render 'product-card', product: item, eager: false -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- if shown >= 4 -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    <section class="product-related">
+      <h2>{{ 'products.related.heading' | t }}</h2>
+      <div class="product-grid">{{ cards }}</div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .product-related { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Also in this collection", "settings": [] }
+{% endschema %}

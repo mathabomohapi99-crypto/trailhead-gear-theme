@@ -1,0 +1,75 @@
+{%- doc -%}
+  Renders one product card. ONE variant describes the whole card: the first available variant
+  (selected_or_first_available_variant), or the first variant when every one is sold out.
+
+  @param {object} product - The product to show
+  @param {boolean} [eager] - Load the image straight away (first row only)
+
+  @example
+  {% render 'product-card', product: product, eager: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if variant.compare_at_price != blank and variant.compare_at_price > variant.price
+    assign on_sale = true
+  endif
+
+  # Category label from the product type; an unknown type shows nothing
+  case product.type
+    when 'Jacket'
+      assign category = 'products.category.jacket' | t
+    when 'Tent'
+      assign category = 'products.category.tent' | t
+    when 'Boots'
+      assign category = 'products.category.boots' | t
+    when 'Pack'
+      assign category = 'products.category.pack' | t
+    when 'Accessory'
+      assign category = 'products.category.accessory' | t
+  endcase
+
+  # The card is about 280 px on a laptop (4 across), a third of the screen on a tablet, half on a phone
+  assign image_sizes = '(min-width: 990px) 280px, (min-width: 750px) calc(33vw - 24px), calc(50vw - 24px)'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign alt_text = product.featured_image.alt | default: product.title
+-%}
+
+<div class="product-card{% unless variant.available %} product-card--sold-out{% endunless %}">
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__media">
+      {%- if product.featured_image != blank -%}
+        {{- product.featured_image | image_url: width: 840 | image_tag: widths: '280, 420, 560, 840', sizes: image_sizes, loading: loading, alt: alt_text, class: 'product-card__image' -}}
+      {%- else -%}
+        {{- 'product-1' | placeholder_svg_tag: 'product-card__placeholder' -}}
+      {%- endif -%}
+    </div>
+    {%- if category != blank -%}
+      <p class="product-card__category">{{ category }}</p>
+    {%- endif -%}
+    <h3 class="product-card__title">{{ product.title | escape }}</h3>
+    <p class="product-card__price">
+      {%- if on_sale -%}
+        <s>{{ variant.compare_at_price | money }}</s>
+      {%- endif %} {{ variant.price | money }}
+    </p>
+    {% render 'stock-badges', variant: variant %}
+  </a>
+</div>
+
+{% stylesheet %}
+  .product-grid { display: grid; gap: 24px 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 750px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 990px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+  .product-card__link { color: inherit; text-decoration: none; display: block; }
+  .product-card__media { aspect-ratio: 1; overflow: hidden; background: rgb(0 0 0 / 6%); }
+  .product-card__image, .product-card__placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-card--sold-out .product-card__media { filter: grayscale(1); opacity: 0.6; }
+  .product-card__category { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.7; }
+  .product-card__title { margin: 4px 0; font-size: 1rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-card__price { margin: 0 0 8px; }
+{% endstylesheet %}

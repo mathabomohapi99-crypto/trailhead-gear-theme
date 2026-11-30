@@ -28,7 +28,14 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "showing": "Showing {{ first }}–{{ last }} of {{ total }}",
+    "empty": "There are no products in this collection yet.",
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -48,5 +55,39 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "products": {
+    "badges": {
+      "sale": "Sale",
+      "sold_out": "Sold out",
+      "back_ordered": "On back order",
+      "only_left": {
+        "one": "Only {{ count }} left",
+        "other": "Only {{ count }} left"
+      }
+    },
+    "category": {
+      "jacket": "Jacket",
+      "tent": "Tent",
+      "boots": "Boots",
+      "pack": "Pack",
+      "accessory": "Accessory"
+    },
+    "related": {
+      "heading": "Also in this collection"
+    }
+  },
+  "audit": {
+    "heading": "Stock audit",
+    "caption": "Every product and the variant its card describes. For a variant that is not tracked, the quantity is the number sold, not the number left.",
+    "product": "Product",
+    "variant": "Card variant",
+    "tracked": "Stock tracked",
+    "quantity": "Quantity",
+    "policy": "Out-of-stock policy",
+    "available": "Available",
+    "badges": "Badges",
+    "yes": "Yes",
+    "no": "No"
   }
 }

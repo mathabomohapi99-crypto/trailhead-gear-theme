@@ -1,0 +1,52 @@
+{%- paginate collection.products by 50 -%}
+  <section class="audit">
+    <h1>{{ 'audit.heading' | t }}</h1>
+    <div class="audit__scroll">
+      <table>
+        <caption>{{ 'audit.caption' | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'audit.product' | t }}</th>
+            <th scope="col">{{ 'audit.variant' | t }}</th>
+            <th scope="col">{{ 'audit.tracked' | t }}</th>
+            <th scope="col">{{ 'audit.quantity' | t }}</th>
+            <th scope="col">{{ 'audit.policy' | t }}</th>
+            <th scope="col">{{ 'audit.available' | t }}</th>
+            <th scope="col">{{ 'audit.badges' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for product in collection.products -%}
+            {%- assign variant = product.selected_or_first_available_variant -%}
+            <tr>
+              <th scope="row">{{ product.title | escape }}</th>
+              <td>{{ variant.title | escape }}</td>
+              <td>{% if variant.inventory_management != blank %}{{ 'audit.yes' | t }}{% else %}{{ 'audit.no' | t }}{% endif %}</td>
+              <td>{{ variant.inventory_quantity }}</td>
+              <td>{{ variant.inventory_policy }}</td>
+              <td>{% if variant.available %}{{ 'audit.yes' | t }}{% else %}{{ 'audit.no' | t }}{% endif %}</td>
+              <td>{% render 'stock-badges', variant: variant %}</td>
+            </tr>
+          {%- else -%}
+            <tr><td colspan="7">{{ 'collections.empty' | t }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="{{ 'collections.pagination.label' | t }}">{{ paginate | default_pagination }}</nav>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% stylesheet %}
+  .audit { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+  .audit__scroll { overflow-x: auto; }
+  .audit table { border-collapse: collapse; width: 100%; }
+  .audit th, .audit td { border: 1px solid rgb(0 0 0 / 20%); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .audit caption { text-align: left; padding-bottom: 8px; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Stock audit", "settings": [] }
+{% endschema %}

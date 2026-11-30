@@ -1,0 +1,12 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<div class="product-status">
+  {% render 'stock-badges', variant: variant %}
+</div>
+
+{% stylesheet %}
+  .product-status { max-width: 1200px; margin: 0 auto; padding: 8px 16px; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Stock badges", "settings": [] }
+{% endschema %}

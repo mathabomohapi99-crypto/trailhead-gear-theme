@@ -1,0 +1,47 @@
+{%- paginate collection.products by 12 -%}
+  <section class="collection-grid">
+    <h1>{{ collection.title | escape }}</h1>
+
+    {%- if paginate.items > 0 -%}
+      {%- liquid
+        assign first_shown = paginate.current_offset | plus: 1
+        assign last_shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+      -%}
+      <p class="collection-grid__count">{{ 'collections.showing' | t: first: first_shown, last: last_shown, total: paginate.items }}</p>
+    {%- endif -%}
+
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        {%- liquid
+          # forloop does not reach inside a rendered snippet, so work eager out here and pass it
+          assign eager = false
+          if forloop.index <= 4
+            assign eager = true
+          endif
+        -%}
+        {% render 'product-card', product: product, eager: eager %}
+      {%- else -%}
+        <p>{{ 'collections.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      {%- liquid
+        assign previous_label = 'collections.pagination.previous' | t
+        assign next_label = 'collections.pagination.next' | t
+      -%}
+      <nav class="collection-grid__pages" aria-label="{{ 'collections.pagination.label' | t }}">
+        {{- paginate | default_pagination: previous: previous_label, next: next_label -}}
+      </nav>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% stylesheet %}
+  .collection-grid { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+  .collection-grid__pages { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Collection grid", "settings": [] }
+{% endschema %}

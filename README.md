@@ -158,3 +158,63 @@ Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our pr
 ## License
 
 Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+
+
+## Run it
+- Shopify CLI 5.0.1, auto-upgrade off: `npm install -g @shopify/cli@5.0.1` then `shopify config autoupgrade off`. Node 22.12 or newer.
+- Preview: `shopify theme dev --store <your-store>.myshopify.com --store-password "<storefront password>"`. The password is sent to the reviewer privately and is never in this repo.
+- Products: `trailhead-gear-products.csv` from the instructor, imported in Products, Import (30 products, rand currency). Collections: Camping (tag is `camping`), Footwear (product type is `Boots`), Coming soon (empty).
+- Theme Check: `shopify theme check`.
+
+## Theme decisions
+1. **Which variant a card describes:** `product.selected_or_first_available_variant`, the first variant that can be bought, or the first variant when every one is sold out. Every badge and the price come from that one variant. The audit page shows the variant per product. Summit Down Jacket and Fynbos Fleece by name: TODO (read them off the audit page).
+2. **Stock table** (the audit page must match it row for row):
+
+| Case | The card shows |
+|---|---|
+| Tracked, cannot sell past zero, 1 left | Only 1 left |
+| Tracked, cannot sell past zero, 4 left | Only 4 left |
+| Tracked, cannot sell past zero, 5 left | Nothing (the rule is under 5) |
+| Tracked, 0 left (not available) | Sold out |
+| Not tracked | Nothing (its inventory_quantity is the number sold) |
+| 0 left but still for sale (back-ordered) | On back order |
+| On sale and low at once | Sale, then Only N left (two badges) |
+| On sale and sold out | Sale, then Sold out |
+
+A card can show at most two badges: Sale first, then one stock badge.
+3. **"Under 5" lives in one place:** `low_stock_limit` at the top of `snippets/stock-badges.liquid`. Changing it to 3 changes one file.
+4. **Words and keys:** `products.badges.sale`, `.sold_out`, `.back_ordered`, `.only_left` (one and other, needs `count`), `products.category.*`, `products.related.heading`, `collections.showing` (needs first, last, total), `collections.empty`, `collections.pagination.*`, and `audit.*`. No word is typed into the markup.
+5. **Images:** a card is about 280 px on a laptop (4 across), a third of the screen on a tablet (3 across) and half on a phone (2 across). `sizes` says so and `widths` asks for 280, 420, 560 and 840 px. The first four cards (the first row on a laptop) load eagerly, the rest lazily. A product with no photo shows `placeholder_svg_tag`.
+6. **Files:** `snippets/stock-badges.liquid` and `snippets/product-card.liquid` (reused by the grid, the product page and the audit); `sections/collection-grid.liquid`, `collection-audit.liquid`, `product-status.liquid`, `product-related.liquid` (page parts the editor can place); `templates/collection.json`, `collection.audit.json`, `product.json` (which sections a page uses); `locales/en.default.json` (words). The audit page is an alternate template because it is a different view of the same collection: it opens with `?view=audit` and no collection in the admin needs to change.
+7. **Git flow:** `main` is connected to an unpublished theme and Shopify commits the merchant's editor saves to it. I work on `assignment-13-1` with `theme dev` running. Before every push, and before the pull request: `git fetch`, `git merge origin/main` into my branch, `shopify theme check`. Nothing reaches `main` except through the pull request.
+8. **What Theme Check cannot tell me:** a `render` call with a missing, unknown or wrongly typed argument (for example a card rendered without its `product`), a missing width on `image_url`, whether a badge says the right thing for a product, and whether the audit page matches the cards. I check by looking at the audit page for all 30 products against the table above, by the VS Code Liquid extension's doc diagnostics, and by opening the pages in `theme dev`.
+
+## Legacy
+The old badge snippet and collection page:
+
+```liquid
+{% comment %} snippets/badge.liquid, from the old theme {% endcomment %}
+{% if current_variant.compare_at_price > current_variant.price %}
+{% assign badge_text = 'SALE!' %}
+{% elsif product.available == false %}
+{% assign badge_text = 'Sold out' %}
+{% elsif current_variant.inventory_quantity < 5 %}
+{% assign badge_text = 'Low stock' %}
+{% endif %}
+{% if badge_text %}<span class="badge">{{ badge_text }}</span>{% endif %}
+{% comment %} In the old collection page: {% endcomment %}
+{% for product in collection.products %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% include 'badge' %}
+…
+{% endfor %}
+```
+
+What is wrong with it (the Trailhead Gear products are filled in from the audit page: TODO):
+1. **A badge leaks to the next card.** `include` shares the page's variables and `badge_text` is never reset, so once one product is on sale, every card after it says SALE!. `render` isolates the snippet, so it cannot leak either way; the replacement must be passed the variant explicitly (`render 'stock-badges', variant: variant`).
+2. **Low stock on untracked stock.** An untracked variant's `inventory_quantity` is the number sold, so a made-to-order tent with 2 sold says "Low stock". Product: TODO.
+3. **Low stock on a back-ordered variant.** A variant that can be sold past zero has 0 or a negative quantity, which is under 5. It is not low, it is on back order.
+4. **Sold out is read from the product, not the variant.** `product.available` is true while any variant can be bought, so a card whose variant is sold out says nothing.
+5. **Sale beats Sold out and shows only one badge.** A sold-out variant with a compare-at price says SALE!, and a sale item that is nearly gone never says so.
+6. **No translation and a typed number.** `'SALE!'`, `'Sold out'` and `'Low stock'` are English in the markup, "Low stock" has no count, and 5 is typed in the snippet.
+7. **The loop stops at 50.** `collection.products` without `paginate` silently shows at most 50.

@@ -1,0 +1,60 @@
+{%- doc -%}
+  Decides which badges one variant gets. This is the ONLY place that works out sale and stock.
+  Render it wherever badges appear: the card, the product page and the audit page.
+
+  @param {object} variant - The variant whose badges to show (the one the card describes)
+
+  @example
+  {% render 'stock-badges', variant: product.selected_or_first_available_variant %}
+{%- enddoc -%}
+
+{%- liquid
+  # "Low stock" lives ONLY here: change this one number to change it everywhere
+  assign low_stock_limit = 5
+
+  # Untracked stock has no inventory_management, and its inventory_quantity is the number SOLD, so it is never read
+  assign tracked = false
+  if variant.inventory_management != blank
+    assign tracked = true
+  endif
+
+  # Sale: only this variant's own compare-at price against its own price
+  assign show_sale = false
+  if variant.compare_at_price != blank and variant.compare_at_price > variant.price
+    assign show_sale = true
+  endif
+
+  # One stock badge at most
+  assign show_sold_out = false
+  assign show_back_order = false
+  assign show_only_left = false
+  if variant.available == false
+    assign show_sold_out = true
+  elsif tracked and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
+    assign show_back_order = true
+  elsif tracked and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.inventory_quantity < low_stock_limit
+    assign show_only_left = true
+  endif
+-%}
+
+{%- if show_sale or show_sold_out or show_back_order or show_only_left -%}
+  <ul class="stock-badges" role="list">
+    {%- if show_sale -%}
+      <li class="stock-badge stock-badge--sale">{{ 'products.badges.sale' | t }}</li>
+    {%- endif -%}
+    {%- if show_sold_out -%}
+      <li class="stock-badge stock-badge--sold-out">{{ 'products.badges.sold_out' | t }}</li>
+    {%- endif -%}
+    {%- if show_back_order -%}
+      <li class="stock-badge stock-badge--back-order">{{ 'products.badges.back_ordered' | t }}</li>
+    {%- endif -%}
+    {%- if show_only_left -%}
+      <li class="stock-badge stock-badge--low">{{ 'products.badges.only_left' | t: count: variant.inventory_quantity }}</li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .stock-badges { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .stock-badge { border: 1px solid currentcolor; border-radius: 4px; padding: 2px 8px; font-size: 0.8rem; font-weight: 600; background: Canvas; }
+{% endstylesheet %}
