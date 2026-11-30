@@ -1,14 +1,35 @@
 {%- doc -%}
   One statistic: a value and a label, such as "1.6 kg" and "Pack weight". It follows the colour
-  scheme of the section it is in (the section's wrapper carries the scheme's CSS variables).
+  scheme of the section it is in. With "smaller unit" on, the last word of the value (kg, mm,
+  years) is drawn smaller than the number. A value that ends in a number is shown as typed.
 
   @example
   {% content_for 'block', type: 'stat', id: 'weight' %}
 {%- enddoc -%}
 
-{%- if block.settings.value != blank -%}
+{%- liquid
+  assign value = block.settings.value | strip
+  assign number = value
+  assign unit = ''
+  if block.settings.smaller_unit
+    assign words = value | split: ' '
+    if words.size > 1
+      assign last_word = words | last
+      assign first_char = last_word | slice: 0
+      unless '0123456789' contains first_char
+        assign unit = last_word
+        assign number = value | remove_last: last_word | strip
+      endunless
+    endif
+  endif
+-%}
+
+{%- if value != blank -%}
   <div class="stat">
-    <p class="stat__value">{{ block.settings.value | escape }}</p>
+    <p class="stat__value">
+      <span class="stat__number">{{ number | escape }}</span>
+      {%- if unit != blank %} <span class="stat__unit">{{ unit | escape }}</span>{% endif -%}
+    </p>
     {%- if block.settings.label != blank -%}
       <p class="stat__label">{{ block.settings.label | escape }}</p>
     {%- endif -%}
@@ -19,7 +40,9 @@
 
 {% stylesheet %}
   .stat { text-align: center; }
-  .stat__value { margin: 0; font-size: 2rem; font-weight: 700; }
+  .stat__value { margin: 0; }
+  .stat__number { font-size: 2.5rem; font-weight: 700; }
+  .stat__unit { font-size: 1rem; font-weight: 400; }
   .stat__label { margin: 4px 0 0; font-size: 0.9rem; }
 {% endstylesheet %}
 
@@ -28,7 +51,8 @@
   "name": "t:blocks.stat.name",
   "settings": [
     { "type": "text", "id": "value", "label": "t:blocks.stat.settings.value.label", "info": "t:blocks.stat.settings.value.info", "default": "1.6 kg" },
-    { "type": "text", "id": "label", "label": "t:blocks.stat.settings.label.label", "default": "Pack weight" }
+    { "type": "text", "id": "label", "label": "t:blocks.stat.settings.label.label", "default": "Pack weight" },
+    { "type": "checkbox", "id": "smaller_unit", "label": "t:blocks.stat.settings.smaller_unit.label", "info": "t:blocks.stat.settings.smaller_unit.info", "default": true }
   ],
   "presets": [{ "name": "t:blocks.stat.name" }]
 }
