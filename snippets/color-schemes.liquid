@@ -1,0 +1,13 @@
+{%- comment -%} Every colour scheme becomes CSS variables HERE, once. A section only adds the scheme's class. {%- endcomment -%}
+{%- style -%}
+  {%- for scheme in settings.color_schemes -%}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-text: {{ scheme.settings.text }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-label: {{ scheme.settings.button_label }};
+      background: var(--color-background);
+      color: var(--color-text);
+    }
+  {%- endfor -%}
+{%- endstyle -%}

@@ -1,0 +1,35 @@
+{%- doc -%}
+  One statistic: a value and a label, such as "1.6 kg" and "Pack weight". It follows the colour
+  scheme of the section it is in (the section's wrapper carries the scheme's CSS variables).
+
+  @example
+  {% content_for 'block', type: 'stat', id: 'weight' %}
+{%- enddoc -%}
+
+{%- if block.settings.value != blank -%}
+  <div class="stat">
+    <p class="stat__value">{{ block.settings.value | escape }}</p>
+    {%- if block.settings.label != blank -%}
+      <p class="stat__label">{{ block.settings.label | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="trail-note">{{ 'editor.empty.stat' | t }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .stat { text-align: center; }
+  .stat__value { margin: 0; font-size: 2rem; font-weight: 700; }
+  .stat__label { margin: 4px 0 0; font-size: 0.9rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.stat.name",
+  "settings": [
+    { "type": "text", "id": "value", "label": "t:blocks.stat.settings.value.label", "info": "t:blocks.stat.settings.value.info", "default": "1.6 kg" },
+    { "type": "text", "id": "label", "label": "t:blocks.stat.settings.label.label", "default": "Pack weight" }
+  ],
+  "presets": [{ "name": "t:blocks.stat.name" }]
+}
+{% endschema %}

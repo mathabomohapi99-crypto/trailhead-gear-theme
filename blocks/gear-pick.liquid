@@ -1,0 +1,25 @@
+{%- doc -%}
+  A product picked by the merchant, drawn with the 13.1 card. The badges come from the card's
+  snippet (stock-badges): this block never works out stock itself.
+
+  @example
+  {% content_for 'block', type: 'gear-pick', id: 'pick' %}
+{%- enddoc -%}
+
+{%- if block.settings.product != blank -%}
+  <div class="trail-gear-pick">
+    {% render 'product-card', product: block.settings.product, eager: false %}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="trail-note">{{ 'editor.empty.gear_pick' | t }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.gear_pick.name",
+  "settings": [
+    { "type": "product", "id": "product", "label": "t:blocks.gear_pick.settings.product.label" }
+  ],
+  "presets": [{ "name": "t:blocks.gear_pick.name" }]
+}
+{% endschema %}

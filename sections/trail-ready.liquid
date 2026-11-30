@@ -1,0 +1,84 @@
+<section
+  class="trail-ready trail-ready--{{ section.settings.layout }} color-{{ section.settings.color_scheme.id }}"
+  style="--trail-space: {{ section.settings.spacing }}px;"
+>
+  <div class="trail-ready__inner">
+    {%- comment -%} Static block: always first; the merchant can edit and hide it, not remove or move it {%- endcomment -%}
+    {% content_for 'block', type: 'heading', id: 'heading' %}
+    <div class="trail-ready__blocks{% if section.settings.layout == 'split' and section.settings.image_side == 'right' %} trail-ready__blocks--reverse{% endif %}">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .trail-ready { padding: var(--trail-space) 16px; }
+  .trail-ready__inner { max-width: 1200px; margin: 0 auto; }
+  .trail-ready__blocks { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+  @media (min-width: 750px) {
+    .trail-ready--split .trail-ready__blocks { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .trail-ready--split .trail-ready__blocks--reverse > :first-child { order: 2; }
+  }
+  .trail-heading { margin: 0; }
+  .trail-text p { margin: 0; }
+  .trail-image { width: 100%; height: auto; display: block; }
+  .trail-note { margin: 0; padding: 8px 12px; border: 1px dashed currentcolor; font-size: 0.85rem; }
+  .trail-button { display: inline-block; padding: 12px 24px; text-decoration: none; border: 2px solid var(--color-button); }
+  .trail-button--primary { background: var(--color-button); color: var(--color-button-label); }
+  .trail-button--secondary { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.trail_ready.name",
+  "max_blocks": 12,
+  "blocks": [
+    { "type": "group" },
+    { "type": "text" },
+    { "type": "image" },
+    { "type": "button" },
+    { "type": "gear-pick" }
+  ],
+  "settings": [
+    { "type": "header", "content": "t:headers.appearance" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.trail_ready.settings.color_scheme.label", "info": "t:sections.trail_ready.settings.color_scheme.info", "default": "scheme-1" },
+    { "type": "header", "content": "t:headers.layout" },
+    { "type": "select", "id": "layout", "label": "t:sections.trail_ready.settings.layout.label", "default": "stacked",
+      "options": [
+        { "value": "stacked", "label": "t:options.stacked" },
+        { "value": "split", "label": "t:options.split" }
+      ] },
+    { "type": "select", "id": "image_side", "label": "t:sections.trail_ready.settings.image_side.label", "default": "left",
+      "visible_if": "{{ section.settings.layout == 'split' }}",
+      "options": [
+        { "value": "left", "label": "t:options.left" },
+        { "value": "right", "label": "t:options.right" }
+      ] },
+    { "type": "header", "content": "t:headers.spacing" },
+    { "type": "range", "id": "spacing", "label": "t:sections.trail_ready.settings.spacing.label", "min": 0, "max": 96, "step": 8, "unit": "px", "default": 48 }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.trail_ready.presets.stats.name",
+      "settings": { "color_scheme": "scheme-2" },
+      "blocks": [
+        { "type": "group", "blocks": [
+          { "type": "stat", "settings": { "value": "1.6 kg", "label": "Pack weight" } },
+          { "type": "stat", "settings": { "value": "20 000 mm", "label": "Waterproof rating" } },
+          { "type": "stat", "settings": { "value": "2 years", "label": "Warranty" } }
+        ] },
+        { "type": "button", "settings": { "label": "Shop camping" } }
+      ]
+    },
+    {
+      "name": "t:sections.trail_ready.presets.image_text.name",
+      "settings": { "layout": "split", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "image" },
+        { "type": "text", "settings": { "text": "<p>Trailhead Gear sells jackets, tents, boots and packs to people about to walk somewhere far from a shop.</p>" } },
+        { "type": "button", "settings": { "label": "Shop footwear" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

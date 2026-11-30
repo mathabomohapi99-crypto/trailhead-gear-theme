@@ -218,3 +218,24 @@ What is wrong with it (the Trailhead Gear products are filled in from the audit 
 5. **Sale beats Sold out and shows only one badge.** A sold-out variant with a compare-at price says SALE!, and a sale item that is nearly gone never says so.
 6. **No translation and a typed number.** `'SALE!'`, `'Sold out'` and `'Low stock'` are English in the markup, "Low stock" has no count, and 5 is typed in the snippet.
 7. **The loop stops at 50.** `collection.products` without `paginate` silently shows at most 50.
+
+## Editor decisions
+1. **Blocks and their empty states.** Heading (	ext), Text (	ext), Image (image), Button (label, link, style; needs BOTH label and link), Stat (alue, label), Gear pick (product), Group (direction). Empty: shoppers see nothing at all (no empty box, broken image or dead button); in the editor (equest.design_mode) each shows a short note, the image block shows a placeholder.
+2. **Where blocks may go.** The section accepts group, text, image, button and gear-pick, plus a static heading. It does not accept a stat directly: a group accepts only stat and text, so a row of numbers cannot get something odd dropped between them. No block is private. Gear pick and the others have presets so they appear in Add block.
+3. **Colour schemes.** Scheme 1 is Trail light, scheme 2 is Night camp (the editor labels them Scheme 1 and Scheme 2, and the section's info line says which is which). Skeleton's own background and foreground colour settings are KEPT: they colour the base page, and schemes colour sections.
+
+- Trail light text on background: 13.61:1
+- Trail light button text on button: 6.25:1
+- Night camp text on background: 13.93:1
+- Night camp button text on button: 8.58:1
+
+4. **Layout.** Stacked (blocks one under another) and Split (two columns from 750 px wide). The image side (left or right) shows only for Split, through isible_if.
+5. **Presets.** Trail-ready: three stats (Night camp scheme, a group of three stats and a button), for a page that needs numbers; Trail-ready: image and text (Trail light, split, an image, a paragraph and a button), for an about-us strip.
+6. **What the merchant cannot do.** The heading is a static block: editable and hideable, never removable or movable, so every section keeps a heading. At most 12 blocks, so a section stays a strip and not a page. A group takes only stats and text, so a row of stats stays a row of stats.
+7. **Setting ids.** Stat: alue, label. Heading, Text: 	ext. Image: image. Button: label, link, style. Gear pick: product. Group: direction. Section: color_scheme, layout, image_side, spacing. Rule: an id is forever. A design change adds a NEW setting with a default that keeps the page looking the same or improves it, and never renames or removes an old one, because the editor saves values under the id in the merchant's 	emplates/*.json. For the smaller-unit change the saved stats now show the smaller unit (new setting smaller_unit, default on), because that is what the owner asked for and it needs no editor change; a merchant can turn it off per stat.
+8. **What Theme Check cannot tell me.** It does not notice a renamed setting id (the merchant's saved values silently stop applying), a trailing comma in a schema, or whether a merchant can actually use a section. I check by running 
+ode tools/check-setting-ids.mjs (it compares the ids saved in 	emplates/*.json with the ids in each block's schema), by looking at the page without opening the editor, and by the partner test.
+
+## Partner test
+First run: TODO (every time my partner got stuck, picked the wrong thing or asked me something, what they were trying to do, and what I changed).
+Second run: TODO.

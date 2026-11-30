@@ -1,12 +1,22 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "current": {}
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#F7F5EE",
+          "text": "#1F2A24",
+          "button": "#0B6E4F",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#14201B",
+          "text": "#EDEAE0",
+          "button": "#E8B04A",
+          "button_label": "#14201B"
+        }
+      }
+    }
+  }
 }

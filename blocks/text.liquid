@@ -1,59 +1,22 @@
-{% doc %}
-  Renders a text block.
+{%- doc -%}
+  A paragraph of text. Empty: nothing for shoppers, a note in the editor.
 
   @example
-  {% content_for 'block', type: 'text', id: 'text' %}
-{% enddoc %}
+  {% content_for 'block', type: 'text', id: 'intro' %}
+{%- enddoc -%}
 
-<div
-  class="text {{ block.settings.text_style }}"
-  style="--text-align: {{ block.settings.alignment }}"
-  {{ block.shopify_attributes }}
->
-  {{ block.settings.text }}
-</div>
-
-{% stylesheet %}
-  .text {
-    text-align: var(--text-align);
-  }
-  .text--title {
-    font-size: 2rem;
-    font-weight: 700;
-  }
-  .text--subtitle {
-    font-size: 1.5rem;
-  }
-{% endstylesheet %}
+{%- if block.settings.text != blank -%}
+  <div class="trail-text">{{ block.settings.text }}</div>
+{%- elsif request.design_mode -%}
+  <p class="trail-note">{{ 'editor.empty.text' | t }}</p>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:general.text",
+  "name": "t:blocks.text.name",
   "settings": [
-    {
-      "type": "text",
-      "id": "text",
-      "label": "t:labels.text",
-      "default": "Text"
-    },
-    {
-      "type": "select",
-      "id": "text_style",
-      "label": "t:labels.text_style",
-      "options": [
-        { "value": "text--title", "label": "t:options.text_style.title" },
-        { "value": "text--subtitle", "label": "t:options.text_style.subtitle" },
-        { "value": "text--normal", "label": "t:options.text_style.normal" }
-      ],
-      "default": "text--title"
-    },
-    {
-      "type": "text_alignment",
-      "id": "alignment",
-      "label": "t:labels.alignment",
-      "default": "left"
-    }
+    { "type": "richtext", "id": "text", "label": "t:blocks.text.settings.text.label", "default": "<p>Tell shoppers about the gear you trust on the trail.</p>" }
   ],
-  "presets": [{ "name": "t:general.text" }]
+  "presets": [{ "name": "t:blocks.text.name" }]
 }
 {% endschema %}

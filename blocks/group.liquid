@@ -1,105 +1,31 @@
-{% doc %}
-  Renders a group of blocks with configurable layout direction, gap and
-  alignment.
-
-  All settings apply to only one dimension to reduce configuration complexity.
-
-  This component is a wrapper concerned only with rendering its children in
-  the specified layout direction with appropriate padding and alignment.
+{%- doc -%}
+  A row (or column) of stats. It accepts only stat and text blocks, so nothing odd can be dropped
+  between the numbers.
 
   @example
-  {% content_for 'block', type: 'group', id: 'group' %}
-{% enddoc %}
+  {% content_for 'blocks' %}
+{%- enddoc -%}
 
-<div
-  class="group {{ block.settings.layout_direction }}"
-  style="
-    --padding: {{ block.settings.padding }}px;
-    --alignment: {{ block.settings.alignment }};
-  "
-  {{ block.shopify_attributes }}
->
+<div class="trail-group trail-group--{{ block.settings.direction }}">
   {% content_for 'blocks' %}
 </div>
 
 {% stylesheet %}
-  .group {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow: hidden;
-    width: 100%;
-  }
-
-  .group--horizontal {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 var(--padding);
-  }
-
-  .group--vertical {
-    flex-direction: column;
-    align-items: var(--alignment);
-    padding: var(--padding) 0;
-  }
+  .trail-group { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .trail-group--column { flex-direction: column; align-items: center; }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.group",
-  "blocks": [{ "type": "@theme" }],
+  "name": "t:blocks.group.name",
+  "blocks": [{ "type": "stat" }, { "type": "text" }],
   "settings": [
-    {
-      "type": "select",
-      "id": "layout_direction",
-      "label": "t:labels.layout_direction",
-      "default": "group--vertical",
+    { "type": "select", "id": "direction", "label": "t:blocks.group.settings.direction.label", "default": "row",
       "options": [
-        { "value": "group--horizontal", "label": "t:options.direction.horizontal" },
-        { "value": "group--vertical", "label": "t:options.direction.vertical" }
-      ]
-    },
-    {
-      "visible_if": "{{ block.settings.layout_direction == 'group--vertical' }}",
-      "type": "select",
-      "id": "alignment",
-      "label": "t:labels.alignment",
-      "default": "flex-start",
-      "options": [
-        { "value": "flex-start", "label": "t:options.alignment.left" },
-        { "value": "center", "label": "t:options.alignment.center" },
-        { "value": "flex-end", "label": "t:options.alignment.right" }
-      ]
-    },
-    {
-      "type": "range",
-      "id": "padding",
-      "label": "t:labels.padding",
-      "default": 0,
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px"
-    }
+        { "value": "row", "label": "t:options.row" },
+        { "value": "column", "label": "t:options.column" }
+      ] }
   ],
-  "presets": [
-    {
-      "name": "t:general.column",
-      "category": "t:general.layout",
-      "settings": {
-        "layout_direction": "group--vertical",
-        "alignment": "flex-start",
-        "padding": 0
-      }
-    },
-    {
-      "name": "t:general.row",
-      "category": "t:general.layout",
-      "settings": {
-        "layout_direction": "group--horizontal",
-        "padding": 0
-      }
-    }
-  ]
+  "presets": [{ "name": "t:blocks.group.name", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
 }
 {% endschema %}

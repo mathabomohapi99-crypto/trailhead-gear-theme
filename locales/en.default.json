@@ -89,5 +89,15 @@
     "badges": "Badges",
     "yes": "Yes",
     "no": "No"
+  },
+  "editor": {
+    "empty": {
+      "heading": "Heading: type some text (shoppers see nothing until you do).",
+      "text": "Text: write something (shoppers see nothing until you do).",
+      "image": "Image: choose a photo (shoppers see nothing until you do).",
+      "button": "Button: add a label and a link (shoppers see nothing until you do).",
+      "stat": "Stat: add a value (shoppers see nothing until you do).",
+      "gear_pick": "Gear pick: choose a product (shoppers see nothing until you do)."
+    }
   }
 }

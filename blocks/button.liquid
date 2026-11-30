@@ -1,0 +1,28 @@
+{%- doc -%}
+  A button. It needs BOTH a label and a link: without either, shoppers see nothing (no dead button).
+
+  @example
+  {% content_for 'block', type: 'button', id: 'shop' %}
+{%- enddoc -%}
+
+{%- if block.settings.label != blank and block.settings.link != blank -%}
+  <a class="trail-button trail-button--{{ block.settings.style }}" href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>
+{%- elsif request.design_mode -%}
+  <p class="trail-note">{{ 'editor.empty.button' | t }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.button.name",
+  "settings": [
+    { "type": "text", "id": "label", "label": "t:blocks.button.settings.label.label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "t:blocks.button.settings.link.label" },
+    { "type": "select", "id": "style", "label": "t:blocks.button.settings.style.label", "default": "primary",
+      "options": [
+        { "value": "primary", "label": "t:options.primary" },
+        { "value": "secondary", "label": "t:options.secondary" }
+      ] }
+  ],
+  "presets": [{ "name": "t:blocks.button.name" }]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{%- doc -%}
+  A heading. Empty: shoppers see nothing, the editor shows a short note so the merchant can find the block.
+
+  @example
+  {% content_for 'block', type: 'heading', id: 'heading' %}
+{%- enddoc -%}
+
+{%- if block.settings.text != blank -%}
+  <h2 class="trail-heading">{{ block.settings.text | escape }}</h2>
+{%- elsif request.design_mode -%}
+  <p class="trail-note">{{ 'editor.empty.heading' | t }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.heading.name",
+  "settings": [
+    { "type": "text", "id": "text", "label": "t:blocks.heading.settings.text.label", "default": "Built for the trail" }
+  ],
+  "presets": [{ "name": "t:blocks.heading.name" }]
+}
+{% endschema %}
