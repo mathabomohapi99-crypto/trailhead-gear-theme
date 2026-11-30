@@ -1,0 +1,1 @@
+C:/Users/USER 2/trailhead-gear-theme/AGENTS.md
