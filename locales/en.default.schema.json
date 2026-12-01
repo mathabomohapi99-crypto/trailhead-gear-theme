@@ -72,5 +72,138 @@
       "subtitle": "Subtitle",
       "normal": "Normal text"
     },
+    "stacked": "Stacked",
+    "split": "Split",
+    "left": "Left",
+    "right": "Right",
+    "row": "Row",
+    "column": "Column",
+    "primary": "Primary",
+    "secondary": "Secondary"
+  },
+  "settings_schema": {
+    "color_schemes": {
+      "name": "Colour schemes",
+      "settings": {
+        "background": {
+          "label": "Background"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button": {
+          "label": "Button"
+        },
+        "button_label": {
+          "label": "Button text"
+        }
+      }
+    }
+  },
+  "headers": {
+    "appearance": "Appearance",
+    "layout": "Layout",
+    "spacing": "Spacing"
+  },
+  "sections": {
+    "trail_ready": {
+      "name": "Trail-ready",
+      "settings": {
+        "color_scheme": {
+          "label": "Colour scheme",
+          "info": "Scheme 1 is Trail light. Scheme 2 is Night camp."
+        },
+        "layout": {
+          "label": "Layout"
+        },
+        "image_side": {
+          "label": "Image side"
+        },
+        "spacing": {
+          "label": "Space above and below"
+        }
+      },
+      "presets": {
+        "stats": {
+          "name": "Trail-ready: three stats"
+        },
+        "image_text": {
+          "name": "Trail-ready: image and text"
+        }
+      }
+    }
+  },
+  "blocks": {
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "text": {
+          "label": "Heading"
+        }
+      }
+    },
+    "text": {
+      "name": "Text",
+      "settings": {
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "image": {
+      "name": "Image",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Add the description (alt text) to the file in Content, Files."
+        }
+      }
+    },
+    "button": {
+      "name": "Button",
+      "settings": {
+        "label": {
+          "label": "Label"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "style": {
+          "label": "Style"
+        }
+      }
+    },
+    "stat": {
+      "name": "Stat",
+      "settings": {
+        "value": {
+          "label": "Value",
+          "info": "The number and its unit, for example 1.6 kg."
+        },
+        "label": {
+          "label": "Label"
+        },
+        "smaller_unit": {
+          "label": "Show the unit smaller",
+          "info": "Draws the last word of the value (kg, mm, years) smaller than the number."
+        }
+      }
+    },
+    "gear_pick": {
+      "name": "Gear pick",
+      "settings": {
+        "product": {
+          "label": "Product"
+        }
+      }
+    },
+    "group": {
+      "name": "Group",
+      "settings": {
+        "direction": {
+          "label": "Direction"
+        }
+      }
+    }
   }
 }
