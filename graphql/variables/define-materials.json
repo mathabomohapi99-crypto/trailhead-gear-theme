@@ -1,0 +1,11 @@
+{
+  "definition": {
+    "name": "Materials",
+    "namespace": "custom",
+    "key": "materials",
+    "ownerType": "PRODUCT",
+    "type": "list.single_line_text_field",
+    "description": "What the product is made of, one material per entry.",
+    "access": { "storefront": "PUBLIC_READ" }
+  }
+}

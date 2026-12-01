@@ -1,0 +1,12 @@
+{
+  "metaobject": {
+    "type": "size_chart",
+    "handle": "jackets",
+    "capabilities": { "publishable": { "status": "ACTIVE" } },
+    "fields": [
+      { "key": "name", "value": "Jackets" },
+      { "key": "columns", "value": "[\"Size\",\"Chest (cm)\",\"Length (cm)\"]" },
+      { "key": "rows", "value": "[\"S,94,68\",\"M,100,70\",\"L,106,72\",\"XL,112,74\"]" }
+    ]
+  }
+}

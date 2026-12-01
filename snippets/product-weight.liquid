@@ -1,0 +1,13 @@
+{%- doc -%}
+  Writes a weight metafield the way a shopper reads it: "1.6 kg" or "420 g", never a raw value.
+  Used by the specs and by the card, so the format lives in one place.
+
+  @param {object} weight - The weight metafield value (product.metafields.custom.weight.value)
+
+  @example
+  {% render 'product-weight', weight: product.metafields.custom.weight.value %}
+{%- enddoc -%}
+{%- if weight != blank -%}
+  {%- assign whole = weight.value | round -%}
+  {%- if weight.value == whole -%}{{ whole }}{%- else -%}{{ weight.value }}{%- endif %} {{ weight.unit }}
+{%- endif -%}

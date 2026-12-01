@@ -1,0 +1,109 @@
+{
+    "metafields":  [
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_DAYPACK_25_L",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":750,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TREK_PACK_45_L",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.6,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_EXPEDITION_PACK_65_L",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":2.1,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_HYDRATION_PACK_10_L",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":450,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_DRY_BAG_SET",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":300,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TRAIL_HEADLAMP",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":90,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_CAMP_STOVE",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":400,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TITANIUM_SPORK",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":20,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TREKKING_POLES",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":520,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_SLEEPING_MAT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":480,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_SLEEPING_BAG_5_C",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.4,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_WATER_FILTER",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":110,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_GAITERS",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":200,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_FIRST_AID_KIT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":350,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TRAIL_MAP_DRAKENSBERG_NORTH",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":-60,\"unit\":\"grams\"}"
+                       }
+                   ]
+}

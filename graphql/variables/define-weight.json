@@ -1,0 +1,15 @@
+{
+  "definition": {
+    "name": "Weight",
+    "namespace": "custom",
+    "key": "weight",
+    "ownerType": "PRODUCT",
+    "type": "weight",
+    "description": "What the product weighs, as a shopper reads it. The variant shipping weight is separate and for couriers.",
+    "validations": [
+      { "name": "min", "value": "{\"value\":1,\"unit\":\"grams\"}" },
+      { "name": "max", "value": "{\"value\":50,\"unit\":\"kilograms\"}" }
+    ],
+    "access": { "storefront": "PUBLIC_READ" }
+  }
+}

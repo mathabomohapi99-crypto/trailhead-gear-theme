@@ -1,0 +1,11 @@
+{
+    "metafields":  [
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_RIDGELINE_RAIN_JACKET",
+                           "namespace":  "custom",
+                           "key":  "waterproof_rating",
+                           "type":  "single_line_text_field",
+                           "value":  "Very waterproof"
+                       }
+                   ]
+}

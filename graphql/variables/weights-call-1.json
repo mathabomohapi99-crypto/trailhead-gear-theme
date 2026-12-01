@@ -1,0 +1,109 @@
+{
+    "metafields":  [
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_RIDGELINE_RAIN_JACKET",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":420,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_SUMMIT_DOWN_JACKET",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":380,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_FYNBOS_FLEECE",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":350,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_KAROO_WINDBREAKER",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":180,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_DRAKENSBERG_INSULATED_VEST",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":260,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_COASTAL_SOFTSHELL",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":450,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_BASECAMP_DOME_TENT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":3.2,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_ULTRALIGHT_TRAIL_TENT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.1,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_FAMILY_CABIN_TENT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":9.5,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_BIVVY_SHELTER",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":600,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_STORM_TARP",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":700,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_AMATOLA_HIKING_BOOT",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.3,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_TRAIL_RUNNER",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":640,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_OTTER_APPROACH_SHOE",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":800,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/PRODUCT_ID_CAMP_SLIDE",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":300,\"unit\":\"grams\"}"
+                       }
+                   ]
+}

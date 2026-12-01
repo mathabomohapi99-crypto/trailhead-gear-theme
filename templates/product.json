@@ -9,11 +9,31 @@
     },
     "related": {
       "type": "product-related"
+    },
+    "specs": {
+      "type": "product-specs"
+    },
+    "stats": {
+      "type": "product-stats",
+      "blocks": {
+        "weight": {
+          "type": "stat",
+          "settings": {
+            "value": "{{ product.metafields.custom.weight.value }}",
+            "label": "Weight"
+          }
+        }
+      },
+      "block_order": [
+        "weight"
+      ]
     }
   },
   "order": [
     "main",
     "status",
-    "related"
+    "related",
+    "specs",
+    "stats"
   ]
 }

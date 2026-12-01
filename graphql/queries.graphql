@@ -1,0 +1,120 @@
+# Admin API 2026-10. Run in the Shopify GraphiQL App (products and metaobjects, read and write).
+# Every operation is named, takes its values as variables and every mutation asks for userErrors.
+# The COST and ERROR SEEN lines are filled by tools/note-cost.ps1 after running the operation.
+# A refusal is HTTP 200 with userErrors; a top-level "errors" list means the operation did not run at all.
+
+# ==== DefineWeight ====
+# What: creates the custom.weight definition: weight type, minimum above zero, a sensible maximum, storefront can read it.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DefineWeight($definition: MetafieldDefinitionInput!) {
+  metafieldDefinitionCreate(definition: $definition) {
+    createdDefinition { id namespace key type { name } }
+    userErrors { field message code }
+  }
+}
+
+# ==== DefineWaterproofRating ====
+# What: creates custom.waterproof_rating: single line text restricted to preset choices (Week 14 filters by these exact values).
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DefineWaterproofRating($definition: MetafieldDefinitionInput!) {
+  metafieldDefinitionCreate(definition: $definition) {
+    createdDefinition { id namespace key type { name } }
+    userErrors { field message code }
+  }
+}
+
+# ==== DefineMaterials ====
+# What: creates custom.materials: a list of single line text.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DefineMaterials($definition: MetafieldDefinitionInput!) {
+  metafieldDefinitionCreate(definition: $definition) {
+    createdDefinition { id namespace key type { name } }
+    userErrors { field message code }
+  }
+}
+
+# ==== DefineSizeChart ====
+# What: creates the Size chart metaobject definition (publishable, so an entry can be a draft; storefront can read it).
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DefineSizeChart($definition: MetaobjectDefinitionCreateInput!) {
+  metaobjectDefinitionCreate(definition: $definition) {
+    metaobjectDefinition { id type fieldDefinitions { key type { name } } }
+    userErrors { field message code }
+  }
+}
+
+# ==== DefineSizeChartReference ====
+# What: creates custom.size_chart on products: a reference limited to the Size chart definition.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DefineSizeChartReference($definition: MetafieldDefinitionInput!) {
+  metafieldDefinitionCreate(definition: $definition) {
+    createdDefinition { id namespace key type { name } }
+    userErrors { field message code }
+  }
+}
+
+# ==== CreateSizeChartEntry ====
+# What: creates one size chart entry (Jackets, Boots, Packs), active so the storefront can read it.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation CreateSizeChartEntry($metaobject: MetaobjectCreateInput!) {
+  metaobjectCreate(metaobject: $metaobject) {
+    metaobject { id handle type }
+    userErrors { field message code }
+  }
+}
+
+# ==== ProductsWithoutWeight ====
+# What: lists products 20 at a time with their custom.weight; a product with no weight answers null. Follow pageInfo.endCursor as $after.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+query ProductsWithoutWeight($after: String) {
+  products(first: 20, after: $after) {
+    nodes {
+      id
+      title
+      metafield(namespace: "custom", key: "weight") { value }
+    }
+    pageInfo { hasNextPage endCursor }
+  }
+}
+
+# ==== SetProductMetafields ====
+# What: metafieldsSet, at most 25 per call, ALL OR NOTHING. Always sends namespace "custom". Used for weights, ratings, materials, size chart links.
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation SetProductMetafields($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields { id namespace key value owner { ... on Product { title } } }
+    userErrors { field message code elementIndex }
+  }
+}
+
+# ==== ProductMetafields ====
+# What: lists a product's metafields and their namespaces (finds a write that landed in the wrong namespace).
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+query ProductMetafields($id: ID!) {
+  product(id: $id) {
+    title
+    metafields(first: 30) {
+      nodes { id namespace key type value }
+    }
+  }
+}
+
+# ==== DeleteMetafields ====
+# What: deletes metafields by owner, namespace and key (cleans up the write that had no namespace).
+# COST: requested ?, actual ? (not run yet)
+# ERROR SEEN: none yet
+mutation DeleteMetafields($metafields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $metafields) {
+    deletedMetafields { key namespace ownerId }
+    userErrors { field message }
+  }
+}

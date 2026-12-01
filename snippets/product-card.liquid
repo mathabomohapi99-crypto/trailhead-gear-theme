@@ -57,6 +57,9 @@
         <s>{{ variant.compare_at_price | money }}</s>
       {%- endif %} {{ variant.price | money }}
     </p>
+    {%- if product.metafields.custom.weight.value != blank -%}
+      <p class="product-card__weight">{% render 'product-weight', weight: product.metafields.custom.weight.value %}</p>
+    {%- endif -%}
     {% render 'stock-badges', variant: variant %}
   </a>
 </div>
@@ -72,4 +75,5 @@
   .product-card__category { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.7; }
   .product-card__title { margin: 4px 0; font-size: 1rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .product-card__price { margin: 0 0 8px; }
+  .product-card__weight { margin: 0 0 8px; font-size: 0.85rem; opacity: 0.8; }
 {% endstylesheet %}

@@ -1,0 +1,19 @@
+{
+    "definition":  {
+                       "name":  "Size chart",
+                       "namespace":  "custom",
+                       "key":  "size_chart",
+                       "ownerType":  "PRODUCT",
+                       "type":  "metaobject_reference",
+                       "description":  "The shared size chart this product follows.",
+                       "validations":  [
+                                           {
+                                               "value":  "gid://shopify/MetaobjectDefinition/SIZE_CHART_DEFINITION_ID",
+                                               "name":  "metaobject_definition_id"
+                                           }
+                                       ],
+                       "access":  {
+                                      "storefront":  "PUBLIC_READ"
+                                  }
+                   }
+}

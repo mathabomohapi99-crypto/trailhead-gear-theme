@@ -75,6 +75,13 @@
     },
     "related": {
       "heading": "Also in this collection"
+    },
+    "specs": {
+      "heading": "Specs",
+      "weight": "Weight",
+      "waterproof": "Waterproof rating",
+      "materials": "Materials",
+      "size_chart": "Size chart: {{ name }}"
     }
   },
   "audit": {

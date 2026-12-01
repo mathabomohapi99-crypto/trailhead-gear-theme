@@ -1,0 +1,119 @@
+{%- doc -%}
+  The product's specs. Each spec shows only when it has a value; a product with none shows
+  nothing at all (no box, no empty row). The size chart is read through the reference.
+
+  @param {object} product - The product
+
+  @example
+  {% render 'product-specs', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign weight = product.metafields.custom.weight.value
+  assign rating = product.metafields.custom.waterproof_rating.value
+  assign materials = product.metafields.custom.materials.value
+  assign chart = product.metafields.custom.size_chart.value
+
+  assign show_weight = false
+  if weight != blank
+    assign show_weight = true
+  endif
+  assign show_rating = false
+  if rating != blank
+    assign show_rating = true
+  endif
+  assign show_materials = false
+  if materials != blank
+    assign show_materials = true
+  endif
+  # A draft or deleted entry reads as nothing on the storefront
+  assign show_chart = false
+  if chart != blank and chart.rows.value != blank
+    assign show_chart = true
+  endif
+  assign show_list = false
+  if show_weight or show_rating or show_materials
+    assign show_list = true
+  endif
+  assign show_box = false
+  if show_list or show_chart
+    assign show_box = true
+  endif
+-%}
+
+{%- if show_box -%}
+  <section class="product-specs">
+    <h2>{{ 'products.specs.heading' | t }}</h2>
+
+    {%- if show_list -%}
+      <dl class="product-specs__list">
+        {%- if show_weight -%}
+          <div>
+            <dt>{{ 'products.specs.weight' | t }}</dt>
+            <dd>{% render 'product-weight', weight: weight %}</dd>
+          </div>
+        {%- endif -%}
+        {%- if show_rating -%}
+          <div>
+            <dt>{{ 'products.specs.waterproof' | t }}</dt>
+            <dd>{{ rating | escape }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if show_materials -%}
+          <div>
+            <dt>{{ 'products.specs.materials' | t }}</dt>
+            <dd>
+              <ul>
+                {%- for material in materials -%}
+                  <li>{{ material | escape }}</li>
+                {%- endfor -%}
+              </ul>
+            </dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if show_chart -%}
+      {%- assign chart_name = chart.name.value | escape -%}
+      <div class="product-specs__scroll">
+        <table>
+          <caption>{{ 'products.specs.size_chart' | t: name: chart_name }}</caption>
+          <thead>
+            <tr>
+              {%- for column in chart.columns.value -%}
+                <th scope="col">{{ column | escape }}</th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in chart.rows.value -%}
+              {%- assign cells = row | split: ',' -%}
+              <tr>
+                {%- for cell in cells -%}
+                  {%- if forloop.first -%}
+                    <th scope="row">{{ cell | strip | escape }}</th>
+                  {%- else -%}
+                    <td>{{ cell | strip | escape }}</td>
+                  {%- endif -%}
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-specs { max-width: 1200px; margin: 0 auto; padding: 16px; }
+  .product-specs__list div { display: flex; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgb(0 0 0 / 15%); }
+  .product-specs__list dt { min-width: 10rem; font-weight: 600; }
+  .product-specs__list dd { margin: 0; }
+  .product-specs__list ul { margin: 0; padding-left: 1.2rem; }
+  .product-specs__scroll { overflow-x: auto; margin-top: 16px; }
+  .product-specs table { border-collapse: collapse; }
+  .product-specs th, .product-specs td { border: 1px solid rgb(0 0 0 / 20%); padding: 6px 12px; text-align: left; }
+  .product-specs caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+{% endstylesheet %}

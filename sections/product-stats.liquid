@@ -1,0 +1,16 @@
+<div class="product-stats">
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .product-stats { max-width: 1200px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 24px; flex-wrap: wrap; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product stats",
+  "max_blocks": 4,
+  "blocks": [{ "type": "stat" }],
+  "presets": [{ "name": "Product stats", "blocks": [{ "type": "stat" }] }]
+}
+{% endschema %}

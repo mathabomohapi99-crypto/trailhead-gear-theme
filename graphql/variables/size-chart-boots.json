@@ -1,0 +1,12 @@
+{
+  "metaobject": {
+    "type": "size_chart",
+    "handle": "boots",
+    "capabilities": { "publishable": { "status": "ACTIVE" } },
+    "fields": [
+      { "key": "name", "value": "Boots" },
+      { "key": "columns", "value": "[\"Size (UK)\",\"Foot length (cm)\"]" },
+      { "key": "rows", "value": "[\"6,24.5\",\"7,25.4\",\"8,26.2\",\"9,27.1\",\"10,27.9\"]" }
+    ]
+  }
+}

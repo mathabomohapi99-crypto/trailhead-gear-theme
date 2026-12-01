@@ -1,0 +1,11 @@
+# Storefront API against mock.shop (no token needed). Run it with tools/run-mock-shop.ps1.
+query MockShopProducts {
+  products(first: 3) {
+    nodes {
+      id
+      title
+      handle
+      priceRange { minVariantPrice { amount currencyCode } }
+    }
+  }
+}

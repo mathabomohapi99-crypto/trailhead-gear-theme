@@ -1,0 +1,14 @@
+{
+  "definition": {
+    "type": "size_chart",
+    "name": "Size chart",
+    "displayNameKey": "name",
+    "access": { "storefront": "PUBLIC_READ" },
+    "capabilities": { "publishable": { "enabled": true } },
+    "fieldDefinitions": [
+      { "key": "name", "name": "Name", "type": "single_line_text_field", "required": true },
+      { "key": "columns", "name": "Columns", "type": "list.single_line_text_field", "required": true, "description": "The column headings, in order. The first column names the size." },
+      { "key": "rows", "name": "Rows", "type": "list.single_line_text_field", "required": true, "description": "One entry per row, cells separated by commas, for example S,94,68." }
+    ]
+  }
+}
