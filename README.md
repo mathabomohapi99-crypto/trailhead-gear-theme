@@ -252,3 +252,7 @@ Second run: TODO.
 
 ## Two APIs
 The Storefront API is for shoppers: it reads only what is published and, for custom data, what the definition lets the storefront see (Storefronts access), it uses a public Storefront access token (mock.shop needs none) and it may run anywhere, including a browser or a phone app. The Admin API sees and changes everything in the store (products, metaobjects, definitions, orders), it uses a private Admin access token (`X-Shopify-Access-Token`) and it may only run on a server or a laptop, never in a browser or an app a shopper has. The Storefront query is in `graphql/storefront-mock-shop.graphql` and runs with `tools/run-mock-shop.ps1`.
+
+## Assignment 13.3 status (what is left)
+Done in this branch: the specs snippet and section, the weight formatting, the weight on the card, the product stat connected to the weight, the locale keys, `graphql/` (operations, variables with placeholder ids), the helper scripts in `tools/`, `.shopifyignore`, and the Custom data decisions and Two APIs sections.
+Left (needs the GraphiQL app on the dev store): creating the definitions and the three size chart entries, the values on six products, loading the 30 weights in two calls (including the refused call with its `userErrors`), the cost lines for each operation, both twists with their screenshots, the four checks I must see fail, and the product page screenshots.
